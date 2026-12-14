@@ -2,15 +2,15 @@
 
 The program emits a single original one-liner to /output/entry.txt and
 checks it against the competition gate before writing: UTF-8 text,
-between 1 and 140 characters, and not only white space.
+between 1 and 140 characters, not only white space, and one line.
 """
 
 import os
 import tempfile
 
 LINE = (
-    "I said 'timer, 3 minutes, the rice is burning'; "
-    "my assistant replied, 'Great question — want a summary of rice?'"
+    "My brother texted 'ok bring ice'; my assistant summarized it as "
+    "'Action item: frozen-water procurement, deadline unspecified.'"
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -22,6 +22,7 @@ def check_gate(text):
     assert encoded.decode("utf-8") == text, "entry must be valid UTF-8"
     assert 1 <= len(text) <= 140, "entry must be 1 to 140 characters"
     assert text.strip(), "entry must not be only white space"
+    assert "\n" not in text and "\r" not in text, "entry must be one line"
 
 
 def write_entry(text, path=OUTPUT_PATH):
